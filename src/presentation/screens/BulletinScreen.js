@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   FlatList,
   RefreshControl,
+  Platform,
 } from 'react-native';
 import { styles } from './BulletinScreenStyles';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -25,6 +26,9 @@ import { TabBar } from '../components/TabBar';
 import { CardListSkeleton } from '../components/Skeleton';
 import { FadeIn } from '../components/Motion';
 import { showToast } from '../components/Toast';
+
+// On web the status bar area is painted in App.js; avoid padding it twice
+const SAFE_AREA_EDGES = Platform.OS === 'web' ? [] : ['top'];
 
 export default function BulletinScreen() {
   const { user } = useAuth();
@@ -166,7 +170,7 @@ export default function BulletinScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={SAFE_AREA_EDGES}>
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.title}>Tablón</Text>

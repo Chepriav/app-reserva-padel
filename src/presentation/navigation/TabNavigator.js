@@ -9,6 +9,7 @@ import BulletinScreen from '../screens/BulletinScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import AdminScreen from '../screens/AdminScreen';
 import { colors } from '../../constants/colors';
+import { WEB_HEADER_OPTIONS } from '../../constants/layout';
 import { useAuth } from '../context/AuthContext';
 import { useBulletinCounter, useAdminPendingCount } from '../hooks';
 import { AuthorStrip } from '../components/author';
@@ -56,7 +57,9 @@ export default function TabNavigator() {
           fontSize: labelFontSize,
           fontWeight: '600',
         },
+        ...WEB_HEADER_OPTIONS,
         headerStyle: {
+          ...WEB_HEADER_OPTIONS.headerStyle,
           backgroundColor: colors.primary,
         },
         headerTintColor: '#fff',

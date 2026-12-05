@@ -143,6 +143,9 @@ export default function App() {
       <ReservationsProvider>
         <View style={styles.backdrop}>
         <View style={styles.container}>
+          {/* iPhone PWA: the status bar is transparent (black-translucent),
+              so paint its area navy to match the screen headers */}
+          {Platform.OS === 'web' && <View style={styles.statusBarFill} testID="status-bar-fill" />}
           {/* Banner de email confirmado */}
           {emailConfirmed && (
             <View style={styles.confirmBanner}>
@@ -195,6 +198,10 @@ const styles = StyleSheet.create({
     ...(Platform.OS === 'web' && {
       boxShadow: '0 0 0 1px rgba(15, 23, 42, 0.06), 0 8px 32px rgba(15, 23, 42, 0.08)',
     }),
+  },
+  statusBarFill: {
+    height: 'env(safe-area-inset-top, 0px)',
+    backgroundColor: colors.primary,
   },
   confirmBanner: {
     backgroundColor: colors.secondary,

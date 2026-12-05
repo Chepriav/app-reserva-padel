@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { colors } from '../../../constants/colors';
+import { SCREEN_HEADER_HEIGHT } from '../../../constants/layout';
 import { TabBar } from '../TabBar';
 
 /**
@@ -52,8 +53,9 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: colors.primary,
     paddingHorizontal: 16,
-    paddingVertical: 14,
-    paddingTop: Platform.OS === 'web' ? 14 : 40,
+    paddingVertical: 8,
+    paddingTop: Platform.OS === 'web' ? 8 : 40,
+    minHeight: SCREEN_HEADER_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
