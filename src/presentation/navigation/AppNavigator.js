@@ -8,6 +8,7 @@ import ResetPasswordScreen from '../screens/ResetPasswordScreen';
 import TabNavigator from './TabNavigator';
 import { ActivityIndicator, View } from 'react-native';
 import { colors } from '../../constants/colors';
+import { WEB_HEADER_OPTIONS } from '../../constants/layout';
 
 const Stack = createStackNavigator();
 
@@ -67,6 +68,7 @@ export default function AppNavigator({ onReady, initialRecoveryFlow = false }) {
           headerStyle: {
             backgroundColor: colors.primary,
           },
+          ...WEB_HEADER_OPTIONS,
           headerTintColor: '#fff',
           headerTitleStyle: {
             fontWeight: 'bold',

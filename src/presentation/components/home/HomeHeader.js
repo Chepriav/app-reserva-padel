@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Switch, Platform } from 'react-native';
 import { colors } from '../../../constants/colors';
+import { SCREEN_HEADER_HEIGHT } from '../../../constants/layout';
 
 /**
  * Cabecera de HomeScreen con saludo y switch de modo bloqueo
@@ -38,8 +39,10 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: colors.primary,
     paddingHorizontal: 16,
-    paddingVertical: 12,
-    paddingTop: Platform.OS === 'web' ? 12 : 40,
+    paddingVertical: 8,
+    paddingTop: Platform.OS === 'web' ? 8 : 40,
+    minHeight: SCREEN_HEADER_HEIGHT,
+    justifyContent: 'center',
   },
   headerModoBlockout: {
     backgroundColor: colors.blocked,

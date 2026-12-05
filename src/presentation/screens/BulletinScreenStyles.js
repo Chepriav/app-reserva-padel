@@ -1,12 +1,14 @@
 import { StyleSheet, Platform } from 'react-native';
 import { colors } from '../../constants/colors';
+import { SCREEN_HEADER_HEIGHT } from '../../constants/layout';
 
 export const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.primary },
   container: { flex: 1, backgroundColor: colors.background },
   header: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
-    paddingHorizontal: 16, paddingVertical: 14, backgroundColor: colors.primary,
+    paddingHorizontal: 16, paddingVertical: 8, backgroundColor: colors.primary,
+    minHeight: SCREEN_HEADER_HEIGHT,
   },
   title: { fontSize: 20, fontWeight: '700', color: '#fff' },
   markTodasButton: {
