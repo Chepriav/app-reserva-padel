@@ -39,8 +39,8 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: colors.primary,
     paddingHorizontal: 16,
-    paddingVertical: 8,
-    paddingTop: Platform.OS === 'web' ? 8 : 40,
+    paddingVertical: 6,
+    paddingTop: Platform.OS === 'web' ? 6 : 40,
     minHeight: SCREEN_HEADER_HEIGHT,
     justifyContent: 'center',
   },

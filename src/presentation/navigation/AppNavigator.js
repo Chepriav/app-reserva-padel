@@ -65,10 +65,11 @@ export default function AppNavigator({ onReady, initialRecoveryFlow = false }) {
       <Stack.Navigator
         screenOptions={{
           headerShown: true,
+          ...WEB_HEADER_OPTIONS,
           headerStyle: {
+            ...WEB_HEADER_OPTIONS.headerStyle,
             backgroundColor: colors.primary,
           },
-          ...WEB_HEADER_OPTIONS,
           headerTintColor: '#fff',
           headerTitleStyle: {
             fontWeight: 'bold',

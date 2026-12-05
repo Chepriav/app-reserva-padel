@@ -57,10 +57,11 @@ export default function TabNavigator() {
           fontSize: labelFontSize,
           fontWeight: '600',
         },
+        ...WEB_HEADER_OPTIONS,
         headerStyle: {
+          ...WEB_HEADER_OPTIONS.headerStyle,
           backgroundColor: colors.primary,
         },
-        ...WEB_HEADER_OPTIONS,
         headerTintColor: '#fff',
         headerTitleStyle: {
           fontWeight: '700',
