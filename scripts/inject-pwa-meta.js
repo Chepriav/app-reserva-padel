@@ -12,8 +12,12 @@ const metaTags = `
     <!-- PWA iOS Meta Tags -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Reserva Pádel" />
+
+    <!-- iOS 26 tints the status bar area and its soft edge with the page
+         background colour: make it the header navy instead of white/grey -->
+    <style>html, body { background-color: #1a365d; }</style>
 
     <!-- PWA Icons -->
     <link rel="manifest" href="/manifest.json" />
