@@ -27,7 +27,7 @@ import { CardListSkeleton } from '../components/Skeleton';
 import { FadeIn } from '../components/Motion';
 import { showToast } from '../components/Toast';
 
-// On web the status bar area is painted in App.js; avoid padding it twice
+// On web the status bar sits outside the page; no top padding needed
 const SAFE_AREA_EDGES = Platform.OS === 'web' ? [] : ['top'];
 
 export default function BulletinScreen() {
