@@ -9,8 +9,10 @@ import {
   ActivityIndicator,
   Platform,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../../constants/colors';
 import { formatTime } from '../../../utils/dateHelpers';
+import { LOG_SORT_OPTIONS, useReservationLogSort } from '../../hooks/useReservationLogSort';
 import { ReservationLogCard } from './ReservationLogCard';
 
 const STATUS_OPTIONS = [
@@ -115,9 +117,11 @@ export function LogContent({
   onFilterStatus,
   total,
 }) {
+  const { sortBy, sortDirection, setSortBy, sortedReservations } = useReservationLogSort(reservations);
+
   const handleDownloadPdf = () => {
     if (Platform.OS !== 'web' || typeof window === 'undefined') return;
-    const html = buildRegistrosHtml(reservations);
+    const html = buildRegistrosHtml(sortedReservations);
     const win = window.open('', '_blank');
     if (!win) return;
     win.document.write(html);
@@ -162,6 +166,38 @@ export function LogContent({
         ))}
       </View>
 
+      <View style={styles.sortRow}>
+        <Ionicons name="swap-vertical" size={16} color={colors.textSecondary} accessibilityLabel="Ordenar por" />
+        {LOG_SORT_OPTIONS.map((option) => {
+          const active = option.key === sortBy;
+          return (
+            <TouchableOpacity
+              key={option.key}
+              style={[styles.sortChip, active && styles.sortChipActive]}
+              onPress={() => setSortBy(option.key)}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
+              accessibilityLabel={
+                active
+                  ? `${option.label}, ${sortDirection === 'asc' ? 'ascendente' : 'descendente'}. Pulsa para invertir`
+                  : `Ordenar por ${option.label}`
+              }
+            >
+              <Text style={[styles.sortChipText, active && styles.sortChipTextActive]}>
+                {option.label}
+              </Text>
+              {active && (
+                <Ionicons
+                  name={sortDirection === 'asc' ? 'arrow-up' : 'arrow-down'}
+                  size={13}
+                  color="#fff"
+                />
+              )}
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+
       {/* Count + PDF button */}
       <View style={styles.toolbar}>
         <Text style={styles.count}>
@@ -182,7 +218,7 @@ export function LogContent({
         />
       ) : (
         <FlatList
-          data={reservations}
+          data={sortedReservations}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => <ReservationLogCard reservation={item} />}
           contentContainerStyle={styles.list}
@@ -238,6 +274,37 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
   statusBtnTextActive: {
+    color: '#fff',
+    fontWeight: '600',
+  },
+  sortRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    paddingHorizontal: 16,
+    paddingBottom: 8,
+    gap: 6,
+  },
+  sortChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  sortChipActive: {
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
+  },
+  sortChipText: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  sortChipTextActive: {
     color: '#fff',
     fontWeight: '600',
   },
